@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5a3416">
+<meta name="apple-mobile-web-app-title" content="SkyVerse Wiki">
 <title>SkyVerse Wiki</title>
 <meta name="claude:search" content="A fan-style item wiki for the Roblox game SkyVerse, styled like the game's wooden menus. Search every obtainable item, filter by category or skill, and open an item to see how to craft, buy, mine, farm or loot it, what it sells for and what it is used in. Also lists every shop and every mob drop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,7 +60,8 @@ nav.top{display:flex;flex-wrap:wrap;gap:10px}
 .ban.on{border-color:#fff3d6;box-shadow:0 6px 0 var(--red2)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:16px 14px}
 .slot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px 10px;border-radius:16px;background:var(--cream);border:3px solid #e2c08a;box-shadow:0 6px 0 #6b3e1c;color:var(--ink);text-decoration:none;text-align:center}
-.slot:hover{transform:translateY(-3px);background:#fff4dc}
+@media (hover:hover){.slot:hover{transform:translateY(-3px);background:#fff4dc}}
+.slot:active{background:#fff4dc}
 .slot b{font-weight:600;font-size:16px;line-height:1.15}
 .slot i{font-style:normal;font-size:13px;color:var(--ink2)}
 .empty{color:#fff3d6;font-size:20px;text-shadow:0 2px 0 var(--dk);padding:20px 4px}
@@ -68,6 +71,13 @@ nav.top{display:flex;flex-wrap:wrap;gap:10px}
   <p class="empty" id="loading">Loading every item…</p>
 </main>
 <div id="zoom" role="dialog" aria-label="Picture"><img alt=""></div>
+<nav class="tabbar" aria-label="Pages">
+  <a href="#" id="tb-items"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span>Items</span></a>
+  <a href="#shops" id="tb-shops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.2-4.2A1.5 1.5 0 0 0 17.4 4H6.6a1.5 1.5 0 0 0-1.4 1.1L4 9zm1 2v8.5A1.5 1.5 0 0 0 6.5 21H10v-6h4v6h3.5a1.5 1.5 0 0 0 1.5-1.5V11z"/></svg><span>Shops</span></a>
+  <a href="#mobs" id="tb-mobs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 2 4 5.6 4 10c0 2.6 1 4.4 2.5 5.6V19a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-3.4C19 14.4 20 12.6 20 10c0-4.4-3-8-8-8zm-3.2 11a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6zm6.4 0a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z"/></svg><span>Mobs</span></a>
+  <a href="#market" id="tb-market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5.5-6 4 4L21 6.5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 6.5H21V12" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Market</span></a>
+</nav>
+<button type="button" id="totop" aria-label="Back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <p class="foot">Every number here comes straight from the game's own files (12 Dec 2026). Admin-only, unreleased and removed items are left out. Player values come from real vending machine trades and update every day.</p>
 </div>
 
@@ -155,6 +165,40 @@ details.days td,details.days th{padding:3px 14px 3px 0;text-align:left}
 .rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .mlist .row{flex-wrap:nowrap}.mlist .row .t{flex:1 1 auto}
 @media(max-width:760px){.mkt{grid-template-columns:1fr}.mval{font-size:36px}}
+/* ---------- phones */
+.tabbar{display:none}
+#totop{display:none}
+.more{display:block;width:100%;min-height:44px;margin-top:12px;border:0;border-radius:12px;background:#4a2a12;color:#fff3d6;font-weight:600;font-size:16px;cursor:pointer}
+.rng button{min-height:40px}
+@media(max-width:700px){
+  header{margin-bottom:12px}
+  .logo{font-size:40px}
+  nav.top{display:none}
+  .wrap{padding:14px 12px calc(92px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:8;background:#4a2a12;border-top:4px solid var(--dk2);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(20,10,3,.35)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:12px;color:#f3dfbd;text-decoration:none;font-weight:600;font-size:13px;-webkit-tap-highlight-color:transparent}
+  .tabbar svg{width:24px;height:24px;fill:#f3dfbd;stroke:#f3dfbd}
+  .tabbar a.on{background:var(--red);color:#fff;box-shadow:0 3px 0 var(--red2)}
+  .tabbar a.on svg{fill:#fff;stroke:#fff}
+  #totop{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;width:48px;height:48px;border-radius:50%;border:0;background:var(--red);box-shadow:0 4px 0 var(--red2);align-items:center;justify-content:center;cursor:pointer}
+  #totop.show{display:flex}
+  #totop svg{width:26px;height:26px}
+  .search{position:sticky;top:0;z-index:6;margin:-16px -16px 14px;padding:12px 16px 10px;background:#7a4a24 url(wood.jpg) center/cover;border-radius:16px 16px 12px 12px;box-shadow:0 6px 10px rgba(30,15,4,.35)}
+  .search input{height:50px;font-size:17px;flex-basis:200px}
+  .count{font-size:15px}
+  .bans{display:flex;overflow-x:auto;gap:10px;padding:2px 2px 10px;margin-inline:-4px;scroll-snap-type:x mandatory}
+  .ban{flex:0 0 44%;scroll-snap-align:start}
+  .chip{min-height:40px}
+  h2{font-size:24px}
+  .hero h1{font-size:38px}
+  .top2{gap:14px 16px}
+  .back{width:48px;height:48px}
+  .scard .mini .slot:nth-child(n+7){display:none}
+  .scard.open .mini .slot{display:flex}
+  .mlist.long .row:nth-child(n+9){display:none}
+  .mlist.long.open .row{display:flex}
+}
+@media(min-width:701px){.more{display:none}}
 @media(max-width:600px){.row .pic{width:64px;height:64px}.panel h3 .pic{width:72px;height:72px}.cats{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 10px;margin-inline:-4px}.cats .tab{flex:none}.bans{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ban span{font-size:16px}.grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px 10px}.wood{padding:16px;border-radius:20px}.big{width:140px;height:140px}.panel{padding:14px}.ing{width:88px}.box{width:72px;height:72px}}
 </style>
 
@@ -236,7 +280,7 @@ function home() {
   const counts = {}; for (const it of ITEMS) for (const c of it.c) counts[c] = (counts[c] || 0) + 1;
   view.innerHTML = `
   <form class="search" id="sf" role="search"><label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search items</label>
-    <input id="q" type="search" autocomplete="off" placeholder="Search any item… (try “emerald”)" value="${esc(state.q)}"><span class="count" id="cnt"></span></form>
+    <input id="q" type="search" autocomplete="off" placeholder="${matchMedia('(max-width:700px)').matches ? 'Search items…' : 'Search any item… (try “emerald”)'}" value="${esc(state.q)}"><span class="count" id="cnt"></span></form>
   <div class="cats" role="group" aria-label="Categories">
     ${["All", ...CAT_ORDER].map(c => `<button type="button" class="tab${state.cat === c ? " on" : ""}" data-cat="${esc(c)}">${c === "All" ? "All items" : esc(c)} <small>${c === "All" ? ITEMS.length : counts[c] || 0}</small></button>`).join("")}
   </div>
@@ -341,7 +385,10 @@ function shops() {
   view.innerHTML = `<h2 class="cr" style="font-size:34px">Shops</h2><div class="panels">${Object.entries(S).map(([name, sh]) => `<div class="panel scard"><h3>${pic(name, 96)}${esc(name)}</h3>
     ${sh.buy.length ? `<p style="margin:0 0 8px;font-weight:600">Sells you</p><div class="mini">${sh.buy.map(s => `<a class="slot" href="#${SLUG[s.n]}">${ic(s.n, 48)}<b>${esc(s.n)}</b><i>${num(s.price)} ${s.cur === "Coins" ? "coins" : esc(s.cur)}${s.needs ? " · " + esc(s.needs) : ""}</i></a>`).join("")}</div>` : ""}
     ${sh.sell.length ? `<p style="margin:16px 0 8px;font-weight:600">Buys from you</p><div class="mini">${sh.sell.map(s => `<a class="slot" href="#${SLUG[s.n]}">${ic(s.n, 48)}<b>${esc(s.n)}</b><i>${num(s.price)} ${s.cur === "Coins" ? "coins" : esc(s.cur)}</i></a>`).join("")}</div>` : ""}
+    ${Math.max(sh.buy.length, sh.sell.length) > 6 ? `<button type="button" class="more" data-more>Show all ${sh.buy.length + sh.sell.length} items</button>` : ""}
   </div>`).join("")}</div>`;
+  view.querySelectorAll("[data-more]").forEach(b => b.addEventListener("click", () => { const card = b.closest(".scard"); card.classList.toggle("open"); b.textContent = card.classList.contains("open") ? "Show less" : b.dataset.label; }));
+  view.querySelectorAll("[data-more]").forEach(b => { b.dataset.label = b.textContent; });
   window.scrollTo(0, 0);
 }
 function mobs() {
@@ -489,9 +536,10 @@ function market() {
       ${board("Rising this week", up, it => `<span class="rt">${val(it)}${deltaPill(mk(it.n).c7, true)}</span>`)}
       ${board("Falling this week", down, it => `<span class="rt">${val(it)}${deltaPill(mk(it.n).c7, true)}</span>`)}
       ${board("Most traded this week", busy, it => `<span class="num">${mk(it.n).q7.toLocaleString("en-US")} sold</span>`)}
-      ${board("Every item with a value", withV.slice().sort((a, b) => a.n.localeCompare(b.n)), val)}
+      ${board("Every item with a value", withV.slice().sort((a, b) => a.n.localeCompare(b.n)), val).replace('class="panel mlist"', 'class="panel mlist' + (withV.length > 8 ? ' long' : '') + '"').replace(/<\/div><\/div>$/, withV.length > 8 ? `</div><button type="button" class="more" data-mlist>Show all ${withV.length}</button></div>` : "</div></div>")}
       ${how}
     </div>`;
+  view.querySelectorAll("[data-mlist]").forEach(b => b.addEventListener("click", () => { const p = b.closest(".mlist"); p.classList.toggle("open"); b.textContent = p.classList.contains("open") ? "Show less" : `Show all ${withV.length}`; }));
   window.scrollTo(0, 0);
 }
 
@@ -502,6 +550,8 @@ function route() {
   document.getElementById("nav-shops").classList.toggle("on", h === "shops");
   document.getElementById("nav-mobs").classList.toggle("on", h === "mobs");
   document.getElementById("nav-market").classList.toggle("on", h === "market");
+  const tb = { "tb-items": !h || !!BY[SLUG_TO[h]], "tb-shops": h === "shops", "tb-mobs": h === "mobs", "tb-market": h === "market" };
+  for (const id in tb) { const a = document.getElementById(id); a.classList.toggle("on", tb[id]); if (tb[id]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
   if (h === "market") return market();
   if (h === "shops") return shops();
   if (h === "mobs") return mobs();
@@ -514,7 +564,11 @@ window.addEventListener("hashchange", () => { route(); });
 const zoom = document.getElementById("zoom");
 document.addEventListener("click", e => { const im = e.target.closest && e.target.closest("img.pic"); if (im) { e.preventDefault(); zoom.querySelector("img").src = im.src; zoom.querySelector("img").alt = im.alt; zoom.classList.add("on"); } else if (e.target.closest && e.target.closest("#zoom")) zoom.classList.remove("on"); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") zoom.classList.remove("on"); });
-window.addEventListener("scroll", () => { if (!location.hash || location.hash === "#") lastHome = window.scrollY; }, {passive: true});
+const totop = document.getElementById("totop");
+window.addEventListener("scroll", () => { if (!location.hash || location.hash === "#") lastHome = window.scrollY; totop.classList.toggle("show", window.scrollY > 900); }, {passive: true});
+totop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+// (tapping the Items tab while already on the list goes back to the top)
+document.getElementById("tb-items").addEventListener("click", e => { if (!location.hash || location.hash === "#") { e.preventDefault(); window.scrollTo({ top: 0 }); } });
 
 (async () => {
   try {
