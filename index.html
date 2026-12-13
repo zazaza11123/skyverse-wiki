@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyVerse Wiki</title>
+<meta name="claude:search" content="A fan-style item wiki for the Roblox game SkyVerse, styled like the game's wooden menus. Search every obtainable item, filter by category or skill, and open an item to see how to craft, buy, mine, farm or loot it, what it sells for and what it is used in. Also lists every shop and every mob drop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#86cdf5,#10233b);--dk:#5a3416;--dk2:#3e2410;--cream:#fbe9c6;--cream2:#fff7e6;--ink:#4a2a12;--ink2:#6b4222;--red:#d9473b;--red2:#8f2a21}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 16px/1.45 Fredoka,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 48px}
+.wood{background:#b0703f url(wood.jpg) center/cover;border:6px solid var(--dk);border-radius:26px;box-shadow:0 10px 0 var(--dk2);padding:24px}
+.cr{color:#fff3d6;text-shadow:0 3px 0 var(--dk),0 -2px 0 var(--dk),2px 0 0 var(--dk),-2px 0 0 var(--dk)}
+h2{margin:0 0 12px;font-weight:700;font-size:28px}
+.ic{display:inline-block;flex:none;background:url(icons.webp) no-repeat}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.logo{margin:0;font-weight:700;font-size:clamp(40px,7vw,62px);line-height:1;text-decoration:none;display:block}
+.logo span{text-shadow:0 5px 0 var(--dk),0 -2px 0 var(--dk),3px 0 0 var(--dk),-3px 0 0 var(--dk);color:#fff3d6}
+nav.top{display:flex;flex-wrap:wrap;gap:10px}
+.tab{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--cream);color:var(--ink);font-weight:600;font-size:16px;box-shadow:0 5px 0 #c99a5e;text-decoration:none;cursor:pointer}
+.tab:hover{background:#fff4dc}
+.tab.on{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--red2)}
+.tab small{font-size:12px;opacity:.75}
+.tab:focus-visible,.slot:focus-visible,.ban:focus-visible,.back:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><span>SkyVerse Wiki</span></a>
+  <nav class="top" aria-label="Pages">
+    <a class="tab" href="#" id="nav-items">All items</a>
+    <a class="tab" href="#shops" id="nav-shops">Shops</a>
+    <a class="tab" href="#mobs" id="nav-mobs">Mobs</a>
+    <a class="tab" href="#market" id="nav-market">Player market</a>
+  </nav>
+</header>
+
+<style>
+.search{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.search input{flex:1 1 280px;height:56px;padding:0 20px;border-radius:16px;border:4px solid var(--dk);background:var(--cream2);color:var(--ink);font-size:19px}
+.search input::placeholder{color:#8a6a4c}
+.count{align-self:center;color:#fff3d6;font-weight:600;font-size:18px;text-shadow:0 2px 0 var(--dk)}
+.cats{display:flex;flex-wrap:wrap;gap:12px 9px;margin-bottom:22px}
+.bans{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:24px}
+.ban{position:relative;display:block;padding:0;border:4px solid var(--dk);border-radius:16px;overflow:hidden;box-shadow:0 6px 0 var(--dk2);cursor:pointer;background:#2b1a0c}
+.ban img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:center 30%}
+.ban span{position:absolute;left:0;right:0;bottom:0;padding:3px 12px;background:rgba(40,20,6,.84);color:#fff3d6;font-weight:700;font-size:18px;text-align:left}
+.ban.on{border-color:#fff3d6;box-shadow:0 6px 0 var(--red2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:16px 14px}
+.slot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px 10px;border-radius:16px;background:var(--cream);border:3px solid #e2c08a;box-shadow:0 6px 0 #6b3e1c;color:var(--ink);text-decoration:none;text-align:center}
+.slot:hover{transform:translateY(-3px);background:#fff4dc}
+.slot b{font-weight:600;font-size:16px;line-height:1.15}
+.slot i{font-style:normal;font-size:13px;color:var(--ink2)}
+.empty{color:#fff3d6;font-size:20px;text-shadow:0 2px 0 var(--dk);padding:20px 4px}
+.foot{margin-top:22px;color:light-dark(#3e2410,#f3dfbd);font-size:14px}
+</style>
+<main id="view" class="wood" aria-live="polite">
+  <p class="empty" id="loading">Loading every item…</p>
+</main>
+<div id="zoom" role="dialog" aria-label="Picture"><img alt=""></div>
+<p class="foot">Every number here comes straight from the game's own files (12 Dec 2026). Admin-only, unreleased and removed items are left out. Player values come from real vending machine trades and update every day.</p>
+</div>
+
+<style>
+.top2{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-bottom:26px}
+.back{width:56px;height:56px;border-radius:14px;background:var(--red);box-shadow:0 6px 0 var(--red2);display:flex;align-items:center;justify-content:center;align-self:flex-start;border:0;cursor:pointer}
+.big{width:190px;height:190px;border-radius:28px;background:var(--cream);border:5px solid var(--dk);box-shadow:0 8px 0 var(--dk2);display:flex;align-items:center;justify-content:center}
+.hero{flex:1 1 340px;display:flex;flex-direction:column;gap:12px}
+.hero h1{margin:0;font-weight:700;font-size:clamp(38px,6vw,56px);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:2px 13px;border-radius:10px;background:var(--cream);color:var(--ink);font-weight:600;font-size:15px;box-shadow:0 4px 0 #6b3e1c;text-decoration:none}
+.chip.dark{background:#4a2a12;color:#fff3d6;box-shadow:none}
+.about{margin:0;max-width:640px;background:rgba(40,20,6,.8);color:#fff3d6;border-radius:14px;padding:12px 16px;font-size:17px}
+.sec{margin-bottom:28px}
+.panels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:20px;align-items:start}
+.panel.wide{grid-column:1/-1}
+.panel{background:var(--cream);border:4px solid var(--dk);border-radius:20px;box-shadow:0 7px 0 var(--dk2);padding:18px 20px}
+.panel h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:22px;font-weight:700}
+.rec{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px 10px}
+.ing{display:flex;flex-direction:column;align-items:center;gap:3px;width:104px;text-align:center;text-decoration:none;color:var(--ink)}
+.box{position:relative;width:84px;height:84px;border-radius:16px;background:var(--cream2);border:3px solid #d8b47c;display:flex;align-items:center;justify-content:center}
+.ing:hover .box{border-color:var(--dk)}
+.box.res{background:#fff;border-color:var(--dk)}
+.qty{position:absolute;right:-8px;bottom:-8px;background:#4a2a12;color:#fff3d6;font-weight:700;font-size:14px;padding:1px 8px;border-radius:10px}
+.ing b{font-size:14px;font-weight:600;line-height:1.15;margin-top:6px}
+.ing i{font-style:normal;font-size:12px;color:var(--ink2);line-height:1.2}
+.arrow{align-self:center;margin-top:-30px}
+.needs{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:#4a2a12;color:#fff3d6;border-radius:10px;padding:5px 12px;font-size:15px;font-weight:600}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;background:var(--cream2);border-radius:12px;border:2px solid #e8cf9f}
+.row .t{flex:1 1 180px}
+.row .t b{display:block;font-weight:600;font-size:16px}
+.row .t span{font-size:14px;color:var(--ink2)}
+.pill{background:#4a2a12;color:#fff3d6;border-radius:9px;padding:3px 10px;font-weight:600;font-size:14px;white-space:nowrap}
+.pill.g{background:#2f7a3a}
+.list{margin:0;padding-left:20px;font-size:16px}
+.list li{margin:4px 0}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px 12px}
+.mini .slot b{font-size:14px}
+.coin{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.pic{flex:none;border-radius:14px;border:3px solid var(--dk);object-fit:cover;background:#2b1a0c;cursor:zoom-in}
+.panel h3 .pic{border-width:3px}
+#zoom{position:fixed;inset:0;background:rgba(20,10,3,.82);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out;padding:20px}
+#zoom img{max-width:min(92vw,520px);width:100%;border-radius:20px;border:5px solid #fff3d6}
+#zoom.on{display:flex}
+.scard h3 small{font-size:14px;color:var(--ink2);font-weight:500}
+/* ---------- player market */
+.mkt{display:grid;grid-template-columns:minmax(220px,290px) minmax(0,1fr);gap:18px 28px;align-items:start}
+.mlab{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--ink2)}
+.mval{display:flex;align-items:center;gap:9px;font-size:42px;font-weight:700;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+.mval .coin{width:34px;height:34px;vertical-align:0}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.delta{display:inline-flex;align-items:center;gap:5px;border-radius:9px;padding:3px 10px;font-weight:600;font-size:14px;color:#fff;white-space:nowrap}
+.delta.up{background:#2f7a3a}.delta.down{background:#a8322a}.delta.flat{background:#6b4222}
+.conf{display:inline-flex;align-items:center;gap:6px;border-radius:9px;padding:3px 10px;font-weight:600;font-size:14px;background:var(--cream2);border:2px solid #e8cf9f;color:var(--ink)}
+.conf i{width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block}
+.conf.stable i{background:#2f7a3a}.conf.few i{background:#d08a1e}.conf.old i{background:#8a6a4c}.conf.pinned i{background:#d9473b}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y;overflow:visible}
+.chart text{font:600 13px Fredoka,system-ui,sans-serif;fill:var(--ink2)}
+.chart text.big{font-size:14px;fill:var(--ink)}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.rng{display:flex;gap:6px}
+.rng button{min-height:32px;padding:0 12px;border:0;border-radius:9px;background:var(--cream2);border:2px solid #e8cf9f;color:var(--ink);font-weight:600;cursor:pointer}
+.rng button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tip{position:absolute;top:0;left:0;pointer-events:none;background:#3e2410;color:#fff3d6;border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.3;white-space:nowrap;display:none;z-index:2}
+.tip b{display:block;font-size:16px}
+.mstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:18px}
+.mstat{background:var(--cream2);border:2px solid #e8cf9f;border-radius:12px;padding:8px 12px}
+.mstat span{display:block;font-size:13px;font-weight:600;color:var(--ink2)}
+.mstat b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.warn{display:flex;gap:9px;align-items:flex-start;background:#4a2a12;color:#fff3d6;border-radius:12px;padding:9px 13px;margin-top:14px;font-size:15px}
+.mnote{margin:14px 0 0;font-size:14px;color:var(--ink2)}
+.mnote a{font-weight:600}
+details.days{margin-top:12px}
+details.days summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--ink2)}
+details.days table{border-collapse:collapse;margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}
+details.days td,details.days th{padding:3px 14px 3px 0;text-align:left}
+.vb{display:inline-flex;align-items:center;gap:3px;margin-top:2px;background:#4a2a12;color:#fff3d6;border-radius:8px;padding:0 8px;font-size:13px;font-weight:600;font-style:normal}
+.vb .coin{width:13px;height:13px;vertical-align:-1px}
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:20px;align-items:start}
+.mlist .row{text-decoration:none}
+.mlist .row .num{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.how{margin:0;padding-left:20px}.how li{margin:5px 0}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.mlist .row{flex-wrap:nowrap}.mlist .row .t{flex:1 1 auto}
+@media(max-width:760px){.mkt{grid-template-columns:1fr}.mval{font-size:36px}}
+@media(max-width:600px){.row .pic{width:64px;height:64px}.panel h3 .pic{width:72px;height:72px}.cats{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 10px;margin-inline:-4px}.cats .tab{flex:none}.bans{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ban span{font-size:16px}.grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px 10px}.wood{padding:16px;border-radius:20px}.big{width:140px;height:140px}.panel{padding:14px}.ing{width:88px}.box{width:72px;height:72px}}
+</style>
+
+<script>
+{
+const COLS = 22, CELL = 96;
+const CAT_ORDER = ["Blocks","Wood","Ores & Gems","Farming","Food","Flowers","Tools","Weapons","Stations","Furniture & Decor","Mob Drops","Fishing","Pets & Eggs","Misc"];
+const SKILLS = [["Mining","banner_mining.jpg"],["Combat","banner_combat.jpg"],["Farming","banner_farming.jpg"],["Fishing","banner_fishing.jpg"],["Economy","banner_economy.jpg"]];
+const CUR_NOTE = {"Sand Dollar":"earned from the Fossil Dunes quests"};
+const view = document.getElementById("view");
+let ITEMS = [], BY = {}, SLUG = {};
+const state = {cat: "All", skill: null, q: ""};
+let lastHome = 0;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = n => n.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const num = v => typeof v === "number" ? v.toLocaleString("en-US") : esc(v);
+const PIC = {"Stone Node": "node_stone", "Coal Node": "node_coal", "Iron Node": "node_iron", "Iron Node or Diamond Node": "node_iron", "Gold Node": "node_gold", "Diamond Node": "node_diamond", "Sandstone Node": "node_sandstone", "Clay Node": "node_clay", "the Rotcap's remains (mulch heap)": "node_rotcap", "Green Slime": "mob_slime", "Blue Slime": "mob_blueslime", "Pink Slime (rare, one at a time)": "mob_pinkslime", "THE SLIME KING": "mob_slimeking", "Vinefang": "mob_vinefang", "Idolwalker": "mob_idolwalker", "Thornhog": "mob_thornhog", "Glyphback": "mob_glyphback", "Stone Coatl": "mob_stonecoatl", "THE ROTCAP": "mob_rotcap", "Chain Wraith": "mob_chainwraith", "Gravemaw": "mob_bonehound", "THE GRAVEKEEPER": "mob_gravekeeper", "Desert Scorpion": "mob_scorpion", "THE LANTERN MOTH": "mob_moth", "Joe's Seed Shop": "npc_joe", "Farmer Joe (on your island)": "npc_joe", "Brokk's Forge": "npc_brokk", "Digby's Block Shop": "npc_digby", "Pete's Fishing Shop": "npc_pete", "Daisy's Flower Shop": "npc_daisy", "Chef Crumb's Bakery": "npc_crumb", "Fossil Dunes Shop": "npc_dunes", "The Lantern Inn": "npc_bram", "Sir Gelbert's Slime Shop": "npc_gelbert", "The Jungle Idol": "npc_idol", "Ghost Mortimer's Lychgate": "npc_mortimer", "Sella (the Moonwell)": "npc_sella", "Fossil Dunes": "forage_cactus"};
+const pic = (k, px = 88) => PIC[k] ? `<img class="pic" src="pics/${PIC[k]}.jpg" alt="${esc(k)}" title="${esc(k)}" width="${px}" height="${px}" loading="lazy">` : "";
+const COIN = '<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f2c14e" stroke="#9a6b12" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#c9922a" stroke-width="2"/></svg>';
+function ic(name, px) {
+  const it = BY[name];
+  if (!it) return `<span class="ic" style="width:${px}px;height:${px}px"></span>`;
+  const s = px / CELL, x = (it.i % COLS) * px, y = Math.floor(it.i / COLS) * px;
+  return `<span class="ic" role="img" aria-label="${esc(name)}" style="width:${px}px;height:${px}px;background-size:${COLS * px}px auto;background-position:-${x}px -${y}px"></span>`;
+}
+const href = n => BY[n] ? `#${SLUG[n]}` : null;
+const lk = n => BY[n] ? `<a href="#${SLUG[n]}">${esc(n)}</a>` : esc(n);
+function price(p, cur) {
+  if (cur === "Coins") return `${COIN} ${num(p)} coins`;
+  return `${BY[cur] ? ic(cur, 22) + " " : ""}${num(p)} ${esc(cur)}`;
+}
+function curBox(cur, p) {
+  if (cur === "Coins") return `<span class="ing"><span class="box"><svg width="54" height="54" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f2c14e" stroke="#9a6b12" stroke-width="1.6"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#c9922a" stroke-width="1.6"/></svg><span class="qty">×${num(p)}</span></span><b>Coins</b></span>`;
+  return ingBox(cur, p);
+}
+function ingBox(name, n, sub, res) {
+  const tag = BY[name] ? "a" : "span";
+  const h = BY[name] ? ` href="#${SLUG[name]}"` : "";
+  return `<${tag} class="ing"${h}><span class="box${res ? " res" : ""}">${ic(name, 60)}${n != null ? `<span class="qty">×${num(n)}</span>` : ""}</span><b>${esc(name)}</b>${sub ? `<i>${esc(sub)}</i>` : ""}</${tag}>`;
+}
+function anyBox(c) {
+  return `<span class="ing" title="${esc(c.options.join(', '))}"><span class="box">${ic(c.options[0], 60)}<span class="qty">×${num(c.n)}</span></span><b>${esc(c.any)}</b><i>any of ${c.options.length}</i></span>`;
+}
+const ARROW = '<svg class="arrow" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6b3e1c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20h27M21 8l12 12-12 12"/></svg>';
+const LOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff3d6" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const needs = t => t ? `<div><span class="needs">${LOCK} Needs ${esc(t)}</span></div>` : "";
+function firstSource(it) {
+  for (const s of it.s) if (s.t === "craft") return "Craft: " + s.at[0].replace("+", "");
+  return "";
+}
+function subLine(it) {
+  const c = (it.sell || []).filter(s => s.cur === "Coins");
+  if (c.length) return "Sells " + Math.max(...c.map(s => s.price)).toLocaleString("en-US");
+  if (it.dmg) return it.dmg + " damage";
+  if (it.heal) return "Heals " + it.heal;
+  return it.c[0];
+}
+function skillOf(it, sk) {
+  const t = new Set(it.s.map(s => s.t));
+  if (sk === "Mining") return t.has("mine") || t.has("smelt") || t.has("machine") || it.c.includes("Ores & Gems");
+  if (sk === "Combat") return t.has("drop") || it.c.includes("Weapons");
+  if (sk === "Farming") return ["grow","tree","forage","wild","totem"].some(x => t.has(x)) || ["Farming","Flowers","Food"].some(x => it.c.includes(x));
+  if (sk === "Fishing") return t.has("fish") || it.c.includes("Fishing");
+  if (sk === "Economy") return it.s.some(s => s.t === "buy" && s.cur === "Coins");
+  return true;
+}
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  const f = ITEMS.filter(it => (state.cat === "All" || it.c.includes(state.cat)) && (!state.skill || skillOf(it, state.skill)) &&
+    (!q || it.n.toLowerCase().includes(q) || it.c.some(c => c.toLowerCase().includes(q))));
+  if (!q) return f;
+  const rank = it => { const n = it.n.toLowerCase(); return n === q ? 0 : n.startsWith(q) ? 1 : n.split(/[\s']+/).some(w => w.startsWith(q)) ? 2 : n.includes(q) ? 3 : 4; };
+  return f.map((it, i) => [rank(it), n => n, i, it]).sort((a, b) => a[0] - b[0] || a[3].n.length - b[3].n.length || a[2] - b[2]).map(x => x[3]);
+}
+
+// ---------- home
+function home() {
+  const counts = {}; for (const it of ITEMS) for (const c of it.c) counts[c] = (counts[c] || 0) + 1;
+  view.innerHTML = `
+  <form class="search" id="sf" role="search"><label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search items</label>
+    <input id="q" type="search" autocomplete="off" placeholder="Search any item… (try “emerald”)" value="${esc(state.q)}"><span class="count" id="cnt"></span></form>
+  <div class="cats" role="group" aria-label="Categories">
+    ${["All", ...CAT_ORDER].map(c => `<button type="button" class="tab${state.cat === c ? " on" : ""}" data-cat="${esc(c)}">${c === "All" ? "All items" : esc(c)} <small>${c === "All" ? ITEMS.length : counts[c] || 0}</small></button>`).join("")}
+  </div>
+  <h2 class="cr">Items by skill</h2>
+  <div class="bans">${SKILLS.map(([k, img]) => `<button type="button" class="ban${state.skill === k ? " on" : ""}" data-skill="${k}" aria-pressed="${state.skill === k}"><img src="${img}" alt=""><span>${k}</span></button>`).join("")}</div>
+  <h2 class="cr" id="gt"></h2>
+  <div class="grid" id="grid"></div>`;
+  const q = view.querySelector("#q");
+  q.addEventListener("input", () => { state.q = q.value; drawGrid(); });
+  view.querySelector("#sf").addEventListener("submit", e => { e.preventDefault(); const f = filtered(); if (f.length === 1) location.hash = SLUG[f[0].n]; });
+  view.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click", () => { state.cat = b.dataset.cat; home(); }));
+  view.querySelectorAll("[data-skill]").forEach(b => b.addEventListener("click", () => { state.skill = state.skill === b.dataset.skill ? null : b.dataset.skill; home(); }));
+  drawGrid();
+  window.scrollTo(0, lastHome);
+}
+function drawGrid() {
+  const f = filtered();
+  const title = [state.skill ? state.skill + " items" : null, state.cat !== "All" ? state.cat : null].filter(Boolean).join(" · ") || "All items";
+  view.querySelector("#gt").textContent = title;
+  view.querySelector("#cnt").textContent = f.length + (f.length === 1 ? " item" : " items");
+  view.querySelector("#grid").innerHTML = f.length ? f.map(it => `<a class="slot" href="#${SLUG[it.n]}">${ic(it.n, 64)}<b>${esc(it.n)}</b><i>${esc(subLine(it))}</i>${vbadge(it.n)}</a>`).join("")
+    : `<p class="empty">No item matches that. Try another word or category.</p>`;
+}
+
+// ---------- item page
+const T_ORDER = ["craft","buy","drop","mine","grow","tree","forage","fish","catch","smelt","machine","hatch","totem","trade","wild","starter"];
+function sourcePanels(it) {
+  const g = {}; for (const s of it.s) (g[s.t] = g[s.t] || []).push(s);
+  const out = [];
+  for (const t of T_ORDER) {
+    const L = g[t]; if (!L) continue;
+    if (t === "craft") for (const s of L) {
+      const st = s.at[0].replace("+", "");
+      out.push(`<div class="panel wide"><h3>${ic(st, 40)} Craft at ${s.at.map(a => esc(a.replace("+", " (or better)"))).join(" or ")}</h3>
+        <div class="rec">${s.cost.map(c => c.item ? ingBox(c.item, c.n, firstSrcText(c.item)) : anyBox(c)).join("")}${ARROW}${ingBox(it.n, s.makes, null, true)}</div>${needs(s.needs)}</div>`);
+    }
+    if (t === "buy") out.push(`<div class="panel"><h3>Buy it</h3><div class="rows">${L.map(s => `<div class="row">${pic(s.shop) || (s.cur === "Coins" ? `<span class="box" style="width:56px;height:56px">${COIN.replace('class="coin"', 'width="36" height="36"')}</span>` : `<span class="box" style="width:56px;height:56px">${ic(s.cur, 42)}</span>`)}
+        <div class="t"><b>${price(s.price, s.cur)}</b><span>${esc(s.shop)}${CUR_NOTE[s.cur] ? ` · ${esc(s.cur)}s are ${esc(CUR_NOTE[s.cur])}` : ""}${s.note ? " · " + esc(s.note) : ""}</span></div>${s.needs ? `<span class="pill">${LOCK} ${esc(s.needs)}</span>` : ""}</div>`).join("")}</div></div>`);
+    if (t === "drop") out.push(`<div class="panel"><h3>Dropped by</h3><div class="rows">${L.map(s => `<div class="row">${pic(s.mob)}<div class="t"><b>${esc(s.mob)}</b><span>${esc(s.area || "")}${s.n ? (s.area ? " · " : "") + "drops " + esc(s.n) : ""}${s.cn ? " · " + esc(s.cn) : ""}</span></div><span class="pill">${esc(s.chance)}</span></div>`).join("")}</div></div>`);
+    if (t === "mine") out.push(`<div class="panel"><h3>Mine it</h3><div class="rows">${L.map(s => `<div class="row">${pic(s.node)}<div class="t"><b>${esc(s.node)}</b><span>${esc(s.area)}${s.n ? " · gives " + esc(s.n) : ""}${s.cn ? " · " + esc(s.cn) : ""}</span></div>${s.chance ? `<span class="pill">${esc(s.chance)}</span>` : ""}</div>`).join("")}</div></div>`);
+    if (t === "grow") out.push(`<div class="panel"><h3>Grow it</h3><div class="rows">${L.map(s => s.crop
+        ? `<div class="row">${ic(s.crop, 48)}<div class="t"><b>Harvest ${lk(s.crop)}</b><span>a seed now and then${s.cn ? " · " + esc(s.cn) : ""}</span></div><span class="pill">${esc(s.chance)}</span></div>`
+        : `<div class="row">${ic(s.seed, 48)}<div class="t"><b>Plant ${lk(s.seed)}</b><span>gives ${esc(s.n)} · grows in ${esc(s.time)}</span></div></div>`).join("")}</div></div>`);
+    if (t === "smelt" || t === "machine") out.push(`<div class="panel"><h3>${t === "smelt" ? "Smelt it" : "Make it in a machine"}</h3><div class="rows">${L.map(s => `<div class="row">${ic(s.ore || s.at, 48)}<div class="t"><b>${s.ore ? lk(s.ore) + " in a " + esc(s.at) : esc(s.recipe) + " in a " + lk(s.at)}</b><span>${esc(s.secs)}</span></div></div>`).join("")}</div></div>`);
+    if (t === "hatch") out.push(`<div class="panel"><h3>Hatch it</h3><div class="rows">${L.map(s => `<div class="row">${ic(s.egg, 48)}<div class="t"><b>From a ${lk(s.egg)}</b><span>${s.note ? esc(s.note) : esc(s.tier) + (s.n && s.n !== "1" ? " · ×" + esc(s.n) : "")}</span></div>${s.chance ? `<span class="pill">${esc(s.chance)}</span>` : ""}</div>`).join("")}</div></div>`);
+    const simple = {tree:"Chop it", forage:"Pick it", fish:"Fish it", catch:"Catch it", totem:"Totems make it", trade:"Trade for it", wild:"Find it", starter:"Starter item"};
+    if (simple[t]) out.push(`<div class="panel"><h3>${simple[t]}</h3><div class="rows">${L.map(s => {
+        const head = s.mob || s.area || s.where || s.who || s.what || s.note || "";
+        const sub = [s.area && s.note ? s.note : null, s.where && s.rarity ? s.rarity : null, s.who ? s.note : null, s.cn || null].filter(Boolean).join(" · ");
+        return `<div class="row">${pic(head)}<div class="t"><b>${esc(head.charAt(0).toUpperCase() + head.slice(1))}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</div>${s.chance ? `<span class="pill">${esc(s.chance)}</span>` : ""}</div>`;
+      }).join("")}</div></div>`);
+  }
+  return out.join("");
+}
+function firstSrcText(n) {
+  const it = BY[n]; if (!it) return "";
+  const s = it.s[0]; if (!s) return "";
+  return {craft:"Craft", buy:"Shop", drop:"Mob drop", mine:"Mine", grow:"Grow", tree:"Chop trees", forage:"Pick", fish:"Fish", smelt:"Smelt", machine:"Machine", hatch:"Egg", trade:"Trade", wild:"Island", starter:"Starter", catch:"Net", totem:"Totem"}[s.t] || "";
+}
+function item(it) {
+  const chips = [...it.c.map(c => `<button type="button" class="chip" data-cat="${esc(c)}">${esc(c)}</button>`)];
+  if (it.dmg) chips.push(`<span class="chip dark">${it.dmg} damage</span>`);
+  if (it.heal) chips.push(`<span class="chip dark">Heals ${it.heal} HP · ${it.eat}s to eat</span>`);
+  if (it.tier) chips.push(`<span class="chip dark">${esc(it.tier)} pet</span>`);
+  const sellC = (it.sell || []).filter(s => s.cur === "Coins");
+  if (sellC.length) chips.push(`<span class="chip dark">NPCs pay ${Math.max(...sellC.map(s => s.price)).toLocaleString("en-US")} coins</span>`);
+  const mv = mk(it.n);
+  if (mv && mv.v != null) chips.push(`<a class="chip" href="#market" style="background:#00897b;color:#fff;box-shadow:0 4px 0 #00574e">${COIN} Player value ${fmt(mv.v)}</a>`);
+  const about = [it.a, it.perk ? "Perk: " + it.perk : null, it.buff].filter(Boolean).join(" ");
+  const rel = ITEMS.filter(x => x !== it && x.c[0] === it.c[0]);
+  const start = Math.max(0, rel.findIndex(x => ITEMS.indexOf(x) > ITEMS.indexOf(it)) - 3);
+  const related = rel.slice(start, start + 8);
+  const hatch = []; for (const x of ITEMS) for (const s of x.s) if (s.t === "hatch" && s.egg === it.n && !s.note) hatch.push([x, s]);
+  view.innerHTML = `
+  <div class="top2">
+    <a class="back" href="#" aria-label="Back to all items"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div class="big">${ic(it.n, 150)}</div>
+    <div class="hero"><h1 class="cr">${esc(it.n)}</h1><div class="chips">${chips.join("")}</div>${about ? `<p class="about">${esc(about)}</p>` : ""}</div>
+  </div>
+  ${mk(it.n) && mk(it.n).v != null ? marketPanel(it) : ""}
+  <section class="sec"><h2 class="cr">How to get it</h2><div class="panels">${sourcePanels(it)}</div></section>
+  ${it.sell ? `<section class="sec"><h2 class="cr">Sell it</h2><div class="panels"><div class="panel"><div class="rows">${it.sell.map(s => `<div class="row">${pic(s.shop, 72)}<div class="t"><b>${price(s.price, s.cur)} each</b><span>${esc(s.shop)}</span></div></div>`).join("")}</div></div></div></section>` : ""}
+  ${mk(it.n) && mk(it.n).v != null ? "" : marketPanel(it)}
+  ${hatch.length ? `<section class="sec"><h2 class="cr">What hatches out</h2><div class="mini">${hatch.map(([x, s]) => `<a class="slot" href="#${SLUG[x.n]}">${ic(x.n, 56)}<b>${esc(x.n)}${s.n && s.n !== "1" ? " ×" + esc(s.n) : ""}</b><i>${esc(s.chance)} · ${esc(s.tier)}</i></a>`).join("")}</div></section>` : ""}
+  ${it.sp ? `<section class="sec"><h2 class="cr">Spend it on</h2><div class="mini">${it.sp.map(s => `<a class="slot" href="${href(s.item) || "#"}">${ic(s.item, 56)}<b>${esc(s.item)}</b><i>${num(s.price)} ${esc(it.n)}</i></a>`).join("")}</div></section>` : ""}
+  ${it.u ? `<section class="sec"><h2 class="cr">Used to make</h2><div class="mini">${it.u.map(n => `<a class="slot" href="${href(n)}">${ic(n, 56)}<b>${esc(n)}</b></a>`).join("")}</div></section>` : ""}
+  ${it.o ? `<section class="sec"><h2 class="cr">Other uses</h2><div class="panel"><ul class="list">${it.o.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></section>` : ""}
+  ${related.length ? `<section class="sec"><h2 class="cr">More ${esc(it.c[0])}</h2><div class="mini">${related.map(x => `<a class="slot" href="#${SLUG[x.n]}">${ic(x.n, 56)}<b>${esc(x.n)}</b></a>`).join("")}</div></section>` : ""}`;
+  view.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click", () => { state.cat = b.dataset.cat; state.skill = null; state.q = ""; lastHome = 0; location.hash = ""; route(); }));
+  drawItemChart(it);
+  window.scrollTo(0, 0);
+}
+
+// ---------- shops & mobs
+function shops() {
+  const S = {};
+  const get = n => S[n] = S[n] || {buy: [], sell: []};
+  for (const it of ITEMS) {
+    for (const s of it.s) if (s.t === "buy") get(s.shop).buy.push({...s, n: it.n});
+    for (const s of it.sell || []) get(s.shop).sell.push({...s, n: it.n});
+  }
+  view.innerHTML = `<h2 class="cr" style="font-size:34px">Shops</h2><div class="panels">${Object.entries(S).map(([name, sh]) => `<div class="panel scard"><h3>${pic(name, 96)}${esc(name)}</h3>
+    ${sh.buy.length ? `<p style="margin:0 0 8px;font-weight:600">Sells you</p><div class="mini">${sh.buy.map(s => `<a class="slot" href="#${SLUG[s.n]}">${ic(s.n, 48)}<b>${esc(s.n)}</b><i>${num(s.price)} ${s.cur === "Coins" ? "coins" : esc(s.cur)}${s.needs ? " · " + esc(s.needs) : ""}</i></a>`).join("")}</div>` : ""}
+    ${sh.sell.length ? `<p style="margin:16px 0 8px;font-weight:600">Buys from you</p><div class="mini">${sh.sell.map(s => `<a class="slot" href="#${SLUG[s.n]}">${ic(s.n, 48)}<b>${esc(s.n)}</b><i>${num(s.price)} ${s.cur === "Coins" ? "coins" : esc(s.cur)}</i></a>`).join("")}</div>` : ""}
+  </div>`).join("")}</div>`;
+  window.scrollTo(0, 0);
+}
+function mobs() {
+  const M = {};
+  for (const it of ITEMS) for (const s of it.s) if (s.t === "drop") (M[s.mob] = M[s.mob] || {area: s.area, d: []}).d.push({item: it.n, amt: s.n, chance: s.chance});
+  const order = Object.entries(M).sort((a, b) => (a[1].area ? 0 : 1) - (b[1].area ? 0 : 1) || (a[1].area || "").localeCompare(b[1].area || ""));
+  view.innerHTML = `<h2 class="cr" style="font-size:34px">Mobs and their drops</h2><div class="panels">${order.map(([mob, m]) => `<div class="panel"><h3>${pic(mob, 96)}<span>${esc(mob)}<small style="font-size:14px;color:var(--ink2);font-weight:500">${m.area ? "<br>" + esc(m.area) : ""}</small></span></h3>
+    <div class="rows">${m.d.map(d => `<a class="row" href="#${SLUG[d.item]}" style="text-decoration:none">${ic(d.item, 44)}<div class="t"><b>${esc(d.item)}</b><span>drops ${esc(d.amt)}</span></div><span class="pill">${esc(d.chance)}</span></a>`).join("")}</div></div>`).join("")}</div>`;
+  window.scrollTo(0, 0);
+}
+
+// ---------- player market (market.json, rebuilt every day from vending machine trades)
+let MK = {items: {}, updated: null};
+const mk = n => MK.items[n];
+const fmt = v => v == null ? "" : v >= 100 ? Math.round(v).toLocaleString("en-US") : (+v).toLocaleString("en-US", {maximumFractionDigits: v < 10 ? 2 : 1});
+const compact = v => v >= 1e9 ? +(v / 1e9).toFixed(1) + "B" : v >= 1e6 ? +(v / 1e6).toFixed(1) + "M" : v >= 1e4 ? +(v / 1e3).toFixed(1) + "K" : fmt(v);
+const CONF = {stable: "Steady price", few: "Few trades", old: "No trades this week", pinned: "Set by the SkyVerse team"};
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const day = d => { const [y, m, dd] = d.split("-"); return `${+dd} ${MONTHS[+m - 1]}`; };
+function deltaPill(c, short) {
+  if (c == null) return "";
+  const k = Math.abs(c) < 0.5 ? "flat" : c > 0 ? "up" : "down";
+  const arrow = k === "up" ? "&#9650;" : k === "down" ? "&#9660;" : "&#9644;";
+  const pct = Math.abs(c).toLocaleString("en-US", {maximumFractionDigits: 1}) + "%";
+  if (short) return `<span class="delta ${k}" title="${k === "up" ? "Up" : k === "down" ? "Down" : "No change"} this week"><span aria-hidden="true">${arrow}</span> ${k === "flat" ? "0%" : (c > 0 ? "+" : "-") + pct}</span>`;
+  return `<span class="delta ${k}"><span aria-hidden="true">${arrow}</span> ${k === "flat" ? "No change" : (c > 0 ? "Up " : "Down ") + pct} this week</span>`;
+}
+function confPill(m) {
+  return `<span class="conf ${m.conf}"><i aria-hidden="true"></i>${CONF[m.conf] || ""}</span>`;
+}
+function chartSVG(hist, W) {
+  const H = W < 500 ? 210 : 250, L = 14, R = W < 500 ? 70 : 92, T = 30, B = 50;
+  const vals = hist.map(h => h[1]);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = (hi - lo) * 0.12 || hi * 0.1 || 1; const y0 = lo - pad * 2.4, y1 = hi + pad;
+  const X = i => L + (hist.length === 1 ? (W - L - R) / 2 : i * (W - L - R) / (hist.length - 1));
+  const Y = v => T + (H - T - B) * (1 - (v - y0) / (y1 - y0));
+  const pts = hist.map((h, i) => [X(i), Y(h[1])]);
+  const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+  const area = line + `L${pts[pts.length - 1][0].toFixed(1)} ${H - B}L${pts[0][0].toFixed(1)} ${H - B}Z`;
+  const iMax = vals.indexOf(hi), iMin = vals.lastIndexOf(lo), iEnd = vals.length - 1;
+  const lab = (i, above) => {
+    if (i === iEnd) return "";
+    const [x, y] = pts[i]; const anchor = x < L + 40 ? "start" : x > W - R - 40 ? "end" : "middle";
+    return `<circle cx="${x}" cy="${y}" r="4" fill="#00897b" stroke="var(--cream)" stroke-width="2"/><text x="${x}" y="${above ? y - 11 : y + 20}" text-anchor="${anchor}">${fmt(vals[i])}</text>`;
+  };
+  const [ex, ey] = pts[iEnd];
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Player value over the last ${hist.length} days, from ${fmt(vals[0])} to ${fmt(vals[iEnd])} coins">
+    <line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="#d8b47c" stroke-width="1"/>
+    <path d="${area}" fill="#00897b" fill-opacity=".1"/>
+    <path d="${line}" fill="none" stroke="#00897b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${hi !== lo ? lab(iMax, true) + (iMin !== iMax ? lab(iMin, false) : "") : ""}
+    <circle cx="${ex}" cy="${ey}" r="5.5" fill="#00897b" stroke="var(--cream)" stroke-width="2.5"/>
+    <text class="big" x="${ex + 12}" y="${ey + 5}">${fmt(vals[iEnd])}</text>
+    <text x="${L}" y="${H - 6}">${day(hist[0][0])}</text><text x="${W - R}" y="${H - 6}" text-anchor="end">${day(hist[iEnd][0])}</text>
+    <line class="xh" x1="0" x2="0" y1="${T - 10}" y2="${H - B}" stroke="#6b4222" stroke-width="1" visibility="hidden"/>
+    <circle class="xd" r="5" fill="#00897b" stroke="var(--cream)" stroke-width="2" visibility="hidden"/>
+  </svg>`;
+}
+function wireChart(box, hist, W) {
+  const svg = box.querySelector("svg"), tip = box.querySelector(".tip");
+  const xh = svg.querySelector(".xh"), xd = svg.querySelector(".xd");
+  const L = 14, R = W < 500 ? 70 : 92, H = W < 500 ? 210 : 250;
+  const hide = () => { tip.style.display = "none"; xh.setAttribute("visibility", "hidden"); xd.setAttribute("visibility", "hidden"); };
+  const show = clientX => {
+    const r = svg.getBoundingClientRect(); const sx = (clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(hist.length - 1, Math.round((sx - L) / ((W - L - R) / Math.max(1, hist.length - 1)))));
+    const pts = svg.querySelector("path:nth-of-type(2)").getAttribute("d").split(/[ML]/).filter(Boolean).map(p => p.trim().split(" ").map(Number));
+    const [x, y] = pts[i];
+    xh.setAttribute("x1", x); xh.setAttribute("x2", x); xh.setAttribute("visibility", "visible");
+    xd.setAttribute("cx", x); xd.setAttribute("cy", y); xd.setAttribute("visibility", "visible");
+    tip.textContent = ""; const b = document.createElement("b"); b.textContent = fmt(hist[i][1]) + " coins"; tip.append(b, document.createTextNode(day(hist[i][0])));
+    tip.style.display = "block";
+    const px = x * r.width / W, py = y * r.height / H;
+    tip.style.left = Math.max(0, Math.min(r.width - tip.offsetWidth, px - tip.offsetWidth / 2)) + "px";
+    tip.style.top = Math.max(-10, py - tip.offsetHeight - 14) + "px";
+  };
+  svg.addEventListener("pointermove", e => show(e.clientX));
+  svg.addEventListener("pointerdown", e => show(e.clientX));
+  svg.addEventListener("pointerleave", hide);
+}
+function marketPanel(it) {
+  const m = mk(it.n);
+  const npc = (it.sell || []).filter(s => s.cur === "Coins").map(s => s.price);
+  const npcTxt = npc.length ? `NPC shops pay ${Math.max(...npc).toLocaleString("en-US")} coins for it.` : "";
+  if (!m || m.v == null) {
+    const extra = [];
+    if (m && m.asks) extra.push(`<div class="mstat"><span>Machines selling it now</span><b>${m.asks.n} · from ${fmt(m.asks.low)}</b></div>`);
+    if (m && m.bids) extra.push(`<div class="mstat"><span>Machines buying it now</span><b>${m.bids.n} · up to ${fmt(m.bids.high)}</b></div>`);
+    return `<section class="sec"><h2 class="cr">Player market</h2><div class="panel"><h3>${COIN.replace('class="coin"', 'width="30" height="30"')} No player value yet</h3>
+      <p style="margin:0;max-width:760px">Not enough player trades for this one yet. ${esc(npcTxt)}</p>
+      ${extra.length ? `<div class="mstats">${extra.join("")}</div>` : ""}</div></section>`;
+  }
+  const hist = m.hist || [];
+  const stats = [];
+  if (m.n7) stats.push(`<div class="mstat"><span>Trades this week</span><b>${m.n7.toLocaleString("en-US")} · ${m.q7.toLocaleString("en-US")} sold</b></div>`);
+  if (m.lo != null) stats.push(`<div class="mstat"><span>Prices paid this week</span><b>${m.lo === m.hi ? fmt(m.lo) : fmt(m.lo) + " – " + fmt(m.hi)}</b></div>`);
+  if (m.asks) stats.push(`<div class="mstat"><span>Machines selling it now</span><b>${m.asks.n} · from ${fmt(m.asks.low)}</b></div>`);
+  if (m.bids) stats.push(`<div class="mstat"><span>Machines buying it now</span><b>${m.bids.n} · up to ${fmt(m.bids.high)}</b></div>`);
+  if (npc.length) stats.push(`<div class="mstat"><span>NPC shops pay</span><b>${Math.max(...npc).toLocaleString("en-US")}</b></div>`);
+  return `<section class="sec"><h2 class="cr">Player market</h2><div class="panel">
+    <div class="mkt">
+      <div><p class="mlab">Player value</p><div class="mval">${COIN}${fmt(m.v)}</div><div class="mrow">${m.pinned ? "" : deltaPill(m.c7)}${confPill(m)}</div>
+        ${m.note ? `<p class="mnote">${esc(m.note)}</p>` : ""}</div>
+      ${hist.length > 1 ? `<div><div class="chead"><p class="mlab" style="margin:0">Value over time</p><div class="rng" role="group" aria-label="Time range"><button type="button" data-r="7" aria-pressed="false">7 days</button><button type="button" data-r="30" aria-pressed="true">30 days</button></div></div>
+        <div class="chart" id="chart"></div>
+        <details class="days"><summary>Daily values</summary><table><thead><tr><th>Day</th><th>Value</th></tr></thead><tbody>${hist.slice().reverse().map(h => `<tr><td>${day(h[0])}</td><td>${fmt(h[1])}</td></tr>`).join("")}</tbody></table></details></div>` : ""}
+    </div>
+    ${m.held ? `<div class="warn"><span aria-hidden="true">&#9888;</span><span>This price is under review.</span></div>` : ""}
+    <div class="mstats">${stats.join("")}</div>
+    <p class="mnote">What players really paid at vending machines lately. Suspicious trading is filtered out.</p>
+  </div></section>`;
+}
+function drawItemChart(it) {
+  const m = mk(it.n), box = view.querySelector("#chart");
+  if (!m || !box || !m.hist) return;
+  let cur = 30, lastW = 0;
+  const draw = r => { cur = r; const W = Math.max(280, Math.round(box.clientWidth)); lastW = W; const h = m.hist.slice(-r - 1);
+    box.innerHTML = chartSVG(h, W) + '<div class="tip" role="status"></div>'; wireChart(box, h, W);
+    view.querySelectorAll(".rng button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.r === r))); };
+  view.querySelectorAll(".rng button").forEach(b => b.addEventListener("click", () => draw(+b.dataset.r)));
+  draw(30);
+  if (window.ResizeObserver) new ResizeObserver(() => { if (box.isConnected && Math.abs(box.clientWidth - lastW) > 8) draw(cur); }).observe(box);
+}
+function vbadge(n) { const m = mk(n); return m && m.v != null ? `<i class="vb">${COIN}${compact(m.v)}</i>` : ""; }
+function market() {
+  const withV = ITEMS.filter(it => mk(it.n) && mk(it.n).v != null);
+  const row = (it, right) => `<a class="row" href="#${SLUG[it.n]}">${ic(it.n, 44)}<div class="t"><b>${esc(it.n)}</b><span>${mk(it.n).n7 ? mk(it.n).n7.toLocaleString("en-US") + " trades this week" : CONF[mk(it.n).conf]}</span></div>${right}</a>`;
+  const val = it => `<span class="num">${COIN} ${fmt(mk(it.n).v)}</span>`;
+  const board = (title, list, right) => list.length ? `<div class="panel mlist"><h3>${title}</h3><div class="rows">${list.map(it => row(it, right(it))).join("")}</div></div>` : "";
+  const how = `<div class="panel"><h3>Where these numbers come from</h3><p style="margin:0">Player values come from real vending machine trades over the past week and update every day. Suspicious trading is filtered out, so pumping a price with friends will not move it. Prices can still swing, so always check the machines before a big trade.</p></div>`;
+  if (!withV.length) {
+    view.innerHTML = `<h2 class="cr" style="font-size:34px">Player market</h2><div class="panels">
+      <div class="panel"><h3>${COIN.replace('class="coin"', 'width="30" height="30"')} No player trades yet</h3><p style="margin:0">Player values start filling in once people trade at vending machines in the new update. Check back in a few days: every item page will show its value, a price chart and how many machines are selling it.</p></div>${how}</div>`;
+    window.scrollTo(0, 0); return;
+  }
+  const top = withV.slice().sort((a, b) => mk(b.n).v - mk(a.n).v).slice(0, 10);
+  const up = withV.filter(it => (mk(it.n).c7 || 0) >= 0.5 && !mk(it.n).pinned).sort((a, b) => mk(b.n).c7 - mk(a.n).c7).slice(0, 8);
+  const down = withV.filter(it => (mk(it.n).c7 || 0) <= -0.5 && !mk(it.n).pinned).sort((a, b) => mk(a.n).c7 - mk(b.n).c7).slice(0, 8);
+  const busy = withV.filter(it => mk(it.n).q7).sort((a, b) => mk(b.n).q7 - mk(a.n).q7).slice(0, 8);
+  view.innerHTML = `<h2 class="cr" style="font-size:34px">Player market</h2>
+    <p class="count" style="margin:-4px 0 18px">${withV.length} items with a player value · updated ${esc(MK.updated || "")}</p>
+    <div class="boards">
+      ${board("Most valuable", top, val)}
+      ${board("Rising this week", up, it => `<span class="rt">${val(it)}${deltaPill(mk(it.n).c7, true)}</span>`)}
+      ${board("Falling this week", down, it => `<span class="rt">${val(it)}${deltaPill(mk(it.n).c7, true)}</span>`)}
+      ${board("Most traded this week", busy, it => `<span class="num">${mk(it.n).q7.toLocaleString("en-US")} sold</span>`)}
+      ${board("Every item with a value", withV.slice().sort((a, b) => a.n.localeCompare(b.n)), val)}
+      ${how}
+    </div>`;
+  window.scrollTo(0, 0);
+}
+
+// ---------- routing
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  document.getElementById("nav-items").classList.toggle("on", !h || !!BY[SLUG_TO[h]]);
+  document.getElementById("nav-shops").classList.toggle("on", h === "shops");
+  document.getElementById("nav-mobs").classList.toggle("on", h === "mobs");
+  document.getElementById("nav-market").classList.toggle("on", h === "market");
+  if (h === "market") return market();
+  if (h === "shops") return shops();
+  if (h === "mobs") return mobs();
+  const n = SLUG_TO[h];
+  if (n) return item(BY[n]);
+  home();
+}
+let SLUG_TO = {};
+window.addEventListener("hashchange", () => { route(); });
+const zoom = document.getElementById("zoom");
+document.addEventListener("click", e => { const im = e.target.closest && e.target.closest("img.pic"); if (im) { e.preventDefault(); zoom.querySelector("img").src = im.src; zoom.querySelector("img").alt = im.alt; zoom.classList.add("on"); } else if (e.target.closest && e.target.closest("#zoom")) zoom.classList.remove("on"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") zoom.classList.remove("on"); });
+window.addEventListener("scroll", () => { if (!location.hash || location.hash === "#") lastHome = window.scrollY; }, {passive: true});
+
+(async () => {
+  try {
+    const r = await fetch("data.json");
+    ITEMS = await r.json();
+  } catch (e) {
+    view.innerHTML = `<p class="empty">The item list did not load. Refresh the page to try again.</p>`; return;
+  }
+  for (const it of ITEMS) { BY[it.n] = it; SLUG[it.n] = slug(it.n); SLUG_TO[SLUG[it.n]] = it.n; }
+  route();
+  try {
+    const r2 = await fetch("market.json", {cache: "no-store"});
+    if (r2.ok) { MK = await r2.json(); MK.items = MK.items || {}; const y = window.scrollY; route(); window.scrollTo(0, y); }
+  } catch (e) {}
+})();
+}
+</script>
+</body>
+</html>
